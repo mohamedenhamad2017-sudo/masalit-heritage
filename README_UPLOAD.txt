@@ -1,0 +1,1 @@
+Upload all five files to the ROOT of the GitHub repository: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png. Do not upload only the ZIP. Then enable GitHub Pages: Settings > Pages > Deploy from a branch > main > /(root). Supabase is not connected yet; this is a prototype.

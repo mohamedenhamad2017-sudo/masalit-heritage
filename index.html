@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b2b">
+<title>Masalit Heritage | تراث المساليت</title>
+<style>
+:root{--g:#073b2b;--g2:#0d513a;--gold:#d8ad45;--cream:#fff6e3;--paper:#fffdf8;--ink:#1e3027;--muted:#746d5f;--line:#e7d8b7}
+*{box-sizing:border-box}body{margin:0;background:#f5eddd;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+header{background:linear-gradient(130deg,#052d22,#0d513a);color:var(--cream);text-align:center;padding:25px 15px 23px;border-bottom:5px solid var(--gold);position:relative;overflow:hidden}
+header:before,header:after{content:"◇ ◆ ◇ ◆ ◇ ◆ ◇";position:absolute;color:#e1bb5d66;font-size:22px;letter-spacing:7px;white-space:nowrap;left:-18px;top:8px}
+header:after{left:auto;right:-18px;top:auto;bottom:7px}
+.brand{font-size:clamp(27px,5vw,40px);font-weight:800;color:#f4d889}.arabic{font-size:27px;direction:rtl;color:#fff0c5;margin:2px}.tag{margin:4px 0 0;color:#f4e7c8}
+main{max-width:1050px;margin:20px auto;padding:0 14px}.top{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.pill,.tab{border:1px solid var(--gold);border-radius:12px;padding:9px 14px;background:var(--cream);color:var(--g);font-weight:700}.pill.active,.tab.active,.primary{background:var(--g);color:white}
+.search{display:flex;gap:8px;background:white;border:1px solid var(--line);border-radius:14px;padding:9px 12px}.search input{border:0;outline:0;flex:1;min-width:0;font-size:17px}.search button,.primary{border:0;background:var(--g);color:white;border-radius:9px;padding:9px 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:16px 0}.card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;color:var(--g);font-weight:bold}.card small{display:block;color:#82652d;font-weight:normal;margin-top:4px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 12px}.tab{border-radius:10px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 4px 18px #4935160c}.panel h2{margin:0 0 8px;color:var(--g)}.hint{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:10px;border-bottom:1px solid #eee4d1;text-align:left;vertical-align:top}th{background:#f7ecd5;color:#654c1d}.rtl{text-align:right;direction:rtl}
+.scroll{overflow-x:auto}.actions button{border:0;background:transparent;font-size:19px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.form input,.form select,.form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white}.form textarea{grid-column:1/-1;min-height:72px}.form button{justify-self:start}
+.notice{background:#f6efdF;border-left:4px solid var(--gold);padding:10px 12px;border-radius:7px;margin:12px 0;font-size:14px}
+.badge{display:inline-block;border-radius:20px;padding:3px 8px;background:#f3e6c7;color:#604b1d;font-size:12px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{margin:3px 0}.empty{color:var(--muted);padding:12px}
+footer{text-align:center;color:#806d49;padding:24px 10px;font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}.form textarea{grid-column:auto}header{padding-top:35px}}
+</style></head>
+<body>
+<header><div class="brand">Masalit Heritage</div><div class="arabic">تراث المساليت</div><p class="tag">West Darfur Masalit · Language · Culture · Community</p></header>
+<main>
+<div class="top"><button class="pill active" id="english">English</button><button class="pill" id="arabic">العربية</button><button class="pill" id="export">Export backup</button><label class="pill" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="search"><input id="q" placeholder="Search Masalit, Arabic, English or region…"><button id="reset">Clear</button></div>
+<div class="grid">
+<div class="card">⇄ Masalit ↔ Arabic<small>المساليت ↔ العربية</small></div><div class="card">⇄ English ↔ Masalit<small>الإنجليزية ↔ المساليت</small></div><div class="card">📚 Vocabulary<small>المفردات</small></div>
+<div class="card">🔊 Pronunciation<small>Audio contributions planned</small></div><div class="card">❤️ Favourites<small>Saved on this device</small></div><div class="card">＋ Community<small>Submit and review words</small></div>
+</div>
+<nav>
+<button class="tab active" data-view="dictionary">Dictionary / القاموس</button>
+<button class="tab" data-view="submit">Submit a word / أضف كلمة</button>
+<button class="tab" data-view="review">Review queue / المراجعة <span id="pendingCount" class="badge">0</span></button>
+<button class="tab" data-view="favourites">Favourites / المفضلة</button>
+</nav>
+<section class="panel" id="dictionary"><h2>Vocabulary | المفردات</h2>
+<p class="hint">Starter list transcribed from the reference image. Meanings, spellings and pronunciation are unverified and must be checked by West Darfur Masalit speakers.</p>
+<div class="scroll"><table><thead><tr><th>Masalit</th><th>Pronunciation guide</th><th>English</th><th>العربية</th><th>Region / community</th><th>Save</th></tr></thead><tbody id="wordRows"></tbody></table></div><p class="hint" id="total"></p></section>
+<section class="panel" id="submit" hidden><h2>Suggest vocabulary | اقتراح مفردة</h2>
+<div class="notice">Submissions are saved in this browser prototype only. In the production app, they will be sent to reviewers and will not appear publicly until verified and approved.</div>
+<form id="submitForm" class="form">
+<input name="masalit" placeholder="Masalit word *" required><input name="pronunciation" placeholder="Pronunciation / النطق">
+<input name="english" placeholder="English meaning *" required><input name="arabic" placeholder="Arabic meaning *" required>
+<input name="region" placeholder="Region or community (if known)"><select name="category"><option>Family and people</option><option>Greetings</option><option>Food</option><option>Animals</option><option>Numbers</option><option>Nature</option><option>Culture</option><option>Other</option></select>
+<textarea name="example" placeholder="Example sentence and translation (optional)"></textarea><textarea name="notes" placeholder="Source, dialect notes or context (optional)"></textarea>
+<button class="primary" type="submit">Submit for review</button></form><p id="submitMsg" class="hint"></p></section>
+<section class="panel" id="review" hidden><h2>Community review | مراجعة المجتمع</h2>
+<div class="notice"><b>Prototype review mode:</b> This review queue is not protected by real user authentication. Do not use it for confidential data or public deployment. Production reviewer roles and owner approval will be enforced by a secure backend.</div>
+<div class="row"><label>Review as <select id="reviewRole"><option value="reviewer">Language reviewer</option><option value="owner">Project owner</option></select></label><span class="hint">Reviewer can verify; owner can publish or reject.</span></div>
+<div id="queue"></div></section>
+<section class="panel" id="favourites" hidden><h2>Favourites | المفضلة</h2><div id="favRows" class="empty">No saved words yet.</div></section>
+</main><footer>Masalit Heritage · تراث المساليت<br>Preserving our language for future generations.</footer>
+<script>
+const starter=[
+["Baaba","بابا","Father","أب"],["Da","ضا","Mother","أم"],["mîyér","ميير","Brother","أخ"],["Mu","موو","Sister","أخت"],
+["Ûwâ","أووا","Grandfather","جد"],["Kîíkí","كيكي","Grandmother","جدة"],["Kaala","كاله","Aunt","عمة"],["Aaŋa","أنجة","Aunt","خالة"],
+["Maama","ماما","Uncle","خال"],["kima","كيما","Child","طفل"],["Mba","مبا","Boy","ولد"],["karaa","كراا","Girl","بنت"],
+["Kambba","كمبا","Man","رجل"],["Mûcô","موجو","Woman","امرأة"],["kangi","كانقي","Person","شخص"],["kiraanja","كرانقي","Couple","زوجان"]
+].map((w,i)=>({id:"seed-"+i,masalit:w[0],pronunciation:w[1],english:w[2],arabic:w[3],region:"Not yet verified",category:"Family and people",status:"published",source:"User-provided reference image",verified:false}));
+let words=load("mh-words",starter), submissions=load("mh-submissions",[]), favourites=load("mh-favs",[]);
+function load(k,d){try{let x=JSON.parse(localStorage.getItem(k));return x??d}catch{return d}}
+function save(){localStorage.setItem("mh-words",JSON.stringify(words));localStorage.setItem("mh-submissions",JSON.stringify(submissions));localStorage.setItem("mh-favs",JSON.stringify(favourites))}
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function draw(){let q=$("#q").value.toLowerCase();let shown=words.filter(w=>w.status==="published"&&[w.masalit,w.pronunciation,w.english,w.arabic,w.region,w.category].join(" ").toLowerCase().includes(q));$("#wordRows").innerHTML=shown.map(w=>`<tr><td><b>${esc(w.masalit)}</b></td><td>${esc(w.pronunciation)}</td><td>${esc(w.english)}</td><td class="rtl">${esc(w.arabic)}</td><td>${esc(w.region||"Not specified")}</td><td class="actions"><button onclick="fav('${w.id}')">${favourites.includes(w.id)?"♥":"♡"}</button></td></tr>`).join("")||'<tr><td colspan="6">No matching verified entries.</td></tr>';$("#total").textContent=`Showing ${shown.length} published entries · ${words.filter(w=>w.status==="published").length} total`;$("#pendingCount").textContent=submissions.filter(s=>s.status==="pending").length;drawFav();drawQueue()}
+function fav(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];save();draw()}
+function drawFav(){let list=words.filter(w=>favourites.includes(w.id));$("#favRows").innerHTML=list.length?list.map(w=>`<p><b>${esc(w.masalit)}</b> · ${esc(w.english)} · <span class="rtl">${esc(w.arabic)}</span></p>`).join(""):"No saved words yet."}
+function drawQueue(){let p=submissions.filter(s=>s.status==="pending");$("#queue").innerHTML=p.length?p.map(s=>`<article class="notice"><b>${esc(s.masalit)}</b> · ${esc(s.english)} · ${esc(s.arabic)}<br><span class="hint">Pronunciation: ${esc(s.pronunciation)} | Region: ${esc(s.region)} | Category: ${esc(s.category)}</span><br>${esc(s.example)}<br><span class="hint">${esc(s.notes)}</span><div class="row"><button onclick="verify('${s.id}')">Mark verified</button><button onclick="reject('${s.id}')">Reject</button><button onclick="publish('${s.id}')" ${$("#reviewRole").value!=="owner"?"disabled":""}>Owner: publish</button></div></article>`).join(""):"<p class='empty'>No pending submissions.</p>"}
+function verify(id){let s=submissions.find(x=>x.id===id);if(s){s.verified=true;s.reviewNote="Marked verified by reviewer";save();draw()}}
+function reject(id){let s=submissions.find(x=>x.id===id);if(s){s.status="rejected";save();draw()}}
+function publish(id){if($("#reviewRole").value!=="owner")return;let i=submissions.findIndex(x=>x.id===id),s=submissions[i];if(s&&s.verified){words.push({...s,status:"published",id:"pub-"+Date.now()});s.status="published";save();draw()}else alert("A reviewer must mark this entry verified before the owner can publish it.")}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["dictionary","submit","review","favourites"].forEach(id=>$("#"+id).hidden=id!==b.dataset.view);draw()});
+$("#q").oninput=draw;$("#reset").onclick=()=>{$("#q").value="";draw()};
+$("#submitForm").onsubmit=e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));submissions.push({...v,id:"sub-"+Date.now(),status:"pending",verified:false,submittedAt:new Date().toISOString()});save();e.target.reset();$("#submitMsg").textContent="Thank you. Your suggestion is awaiting review in this prototype.";draw()};
+$("#reviewRole").onchange=drawQueue;
+$("#export").onclick=()=>{let blob=new Blob([JSON.stringify({words,submissions,favourites,exportedAt:new Date().toISOString()},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="masalit-heritage-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("#importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!Array.isArray(d.words)||!Array.isArray(d.submissions))throw 0;words=d.words;submissions=d.submissions;favourites=Array.isArray(d.favourites)?d.favourites:[];save();draw();alert("Backup imported.")}catch{alert("That backup file is not valid.")}e.target.value=""};
+$("#arabic").onclick=()=>{document.documentElement.dir="rtl";$("#arabic").classList.add("active");$("#english").classList.remove("active")};$("#english").onclick=()=>{document.documentElement.dir="ltr";$("#english").classList.add("active");$("#arabic").classList.remove("active")};
+draw();
+</script><script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error)); }</script>
+</body></html>
